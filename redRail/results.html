@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>redRail | Search</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="results.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-section">
+                <img src="https://s3.rdbuz.com/Images/rdc/rdc-redbus-logo.svg" alt="RedBus Logo" class="logo-img" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\"color:#d84e55;font-size:28px;font-weight:bold;\">redRail</span>'">
+            </div>
+            <nav class="nav-tabs">
+                <a href="#" class="nav-item">
+                    <i class="fas fa-bus nav-icon"></i>
+                    <span>Bus tickets</span>
+                </a>
+                <a href="index.html" class="nav-item active">
+                    <i class="fas fa-train nav-icon"></i>
+                    <span>Train tickets</span>
+                </a>
+            </nav>
+            <div class="header-actions">
+                <button class="header-btn">
+                    <i class="fas fa-list"></i>
+                    <span>Bookings</span>
+                </button>
+                <button class="header-btn">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Help</span>
+                </button>
+                <button class="header-btn">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Account</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Summary Bar -->
+    <section class="search-summary">
+        <div class="summary-container">
+            <button class="back-btn" onclick="history.back()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="summary-content">
+                <div class="route-info">
+                    <h2 class="route-text" id="routeText">MAS → CBE</h2>
+                    <p class="journey-info" id="journeyInfo">Tue, 30 Dec · 29 trains</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modify Search Bar -->
+    <section class="modify-search">
+        <div class="modify-container">
+            <div class="modify-form">
+                <div class="modify-field">
+                    <label>Source</label>
+                    <div class="modify-input">
+                        <i class="fas fa-train"></i>
+                        <span id="sourceText">Chennai - All Stations - MAS</span>
+                    </div>
+                </div>
+                
+                <button class="modify-swap-btn" id="modifySwapBtn">
+                    <i class="fas fa-exchange-alt"></i>
+                </button>
+                
+                <div class="modify-field">
+                    <label>Destination</label>
+                    <div class="modify-input">
+                        <i class="fas fa-train"></i>
+                        <span id="destText">Coimbatore Jn - CBE</span>
+                    </div>
+                </div>
+                
+                <div class="modify-field">
+                    <label>Date of journey</label>
+                    <div class="modify-input">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span id="dateText">30 Dec, 2025</span>
+                    </div>
+                    <div class="quick-dates">
+                        <button class="qdate-btn" data-offset="1">Tomorrow</button>
+                        <button class="qdate-btn" data-offset="2">Day After</button>
+                    </div>
+                </div>
+                
+                <button class="modify-search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Date Selector -->
+    <section class="date-selector">
+        <div class="date-container">
+            <button class="date-nav prev-dates">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <div class="dates-scroll" id="datesScroll">
+                <!-- Dates will be populated by JavaScript -->
+            </div>
+            <button class="date-nav next-dates">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="results-main">
+        <div class="results-container">
+            <!-- Sidebar Filters -->
+            <aside class="filters-sidebar">
+                <div class="filter-section">
+                    <h3>Filter results</h3>
+                </div>
+
+                <div class="filter-section">
+                    <button class="filter-btn">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Available</span>
+                    </button>
+                    <button class="filter-btn">
+                        <i class="fas fa-snowflake"></i>
+                        <span>AC</span>
+                    </button>
+                    <button class="filter-btn tatkal-btn">
+                        <i class="fas fa-bolt"></i>
+                        <span>Tatkal</span>
+                    </button>
+                    <button class="filter-btn alternate-btn">
+                        <i class="fas fa-repeat"></i>
+                        <span>Alternate Trip</span>
+                    </button>
+                </div>
+
+                <div class="filter-section expandable">
+                    <div class="filter-header" onclick="toggleFilter(this)">
+                        <h4>Availability</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="filter-content">
+                        <label class="filter-checkbox">
+                            <input type="checkbox" value="available">
+                            <span>Available</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" value="rac">
+                            <span>RAC</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" value="waiting">
+                            <span>Waiting</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-section expandable">
+                    <div class="filter-header" onclick="toggleFilter(this)">
+                        <h4>Ticket class</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="filter-content">
+                        <label class="filter-checkbox">
+                            <input type="checkbox" value="1A">
+                            <span>1A - First AC</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" value="2A">
+                            <span>2A - Second AC</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" value="3A">
+                            <span>3A - Third AC</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" value="SL">
+                            <span>SL - Sleeper</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-section expandable">
+                    <div class="filter-header" onclick="toggleFilter(this)">
+                        <h4>Quota</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="filter-content">
+                        <label class="filter-checkbox">
+                            <input type="checkbox" value="general">
+                            <span>General</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" value="tatkal">
+                            <span>Tatkal</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" value="premium">
+                            <span>Premium Tatkal</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-section expandable">
+                    <div class="filter-header" onclick="toggleFilter(this)">
+                        <h4>Departure time range</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+
+                <div class="filter-section expandable">
+                    <div class="filter-header" onclick="toggleFilter(this)">
+                        <h4>Arrival time range</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+
+                <div class="filter-section expandable">
+                    <div class="filter-header" onclick="toggleFilter(this)">
+                        <h4>Departing Stations</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+
+                <div class="filter-section expandable">
+                    <div class="filter-header" onclick="toggleFilter(this)">
+                        <h4>Arriving Stations</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+
+                <div class="filter-section expandable">
+                    <div class="filter-header" onclick="toggleFilter(this)">
+                        <h4>Alternate Trip</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Train Results -->
+            <div class="results-content">
+                <!-- Train Tabs -->
+                <div class="train-tabs">
+                    <button class="train-tab active">
+                        <i class="fas fa-train"></i>
+                        <span>Train</span>
+                    </button>
+                    <button class="train-tab">
+                        <i class="fas fa-bus"></i>
+                        <span>Bus</span>
+                    </button>
+                </div>
+
+                <!-- Sort Options -->
+                <div class="sort-options">
+                    <span class="sort-label">Sort By:</span>
+                    <button class="sort-btn active">Default</button>
+                    <button class="sort-btn">Availability</button>
+                    <button class="sort-btn">Duration</button>
+                    <button class="sort-btn">Departure</button>
+                    <button class="sort-btn">Arrival</button>
+                </div>
+
+                <!-- Train Count -->
+                <div class="train-count">
+                    <h3>29 Trains</h3>
+                </div>
+
+                <!-- Free Cancellation Banner -->
+                <div class="free-cancel-banner">
+                    <i class="fas fa-shield-alt"></i>
+                    <div>
+                        <strong>Free Cancellation</strong>
+                        <p>₹0 cancellation fee</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <!-- Recommended Section -->
+                <div class="recommended-section">
+                    <div class="recommended-header">
+                        <div class="rec-icon" style="background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%); display: flex; align-items: center; justify-content: center; font-size: 24px;">🚂</div>
+                        <div>
+                            <strong>Recommended Options</strong>
+                            <p>Seat Guarantee is now Alternate Trip - Based on best availability</p>
+                        </div>
+                        <button class="hide-btn">Hide</button>
+                    </div>
+
+                    <div class="recommended-trains">
+                        <!-- Handpicked Train -->
+                        <div class="train-card recommended">
+                            <div class="train-badge handpicked">Handpicked for you</div>
+                            <div class="train-header">
+                                <div class="train-number">
+                                    <span class="train-id">22207</span>
+                                    <span class="train-name">Tvc Ac Sf Exp</span>
+                                </div>
+                                <div class="train-days">
+                                    <span class="day">M</span>
+                                    <span class="day active">T</span>
+                                    <span class="day">W</span>
+                                    <span class="day inactive">T</span>
+                                    <span class="day active">F</span>
+                                    <span class="day">S</span>
+                                    <span class="day">S</span>
+                                </div>
+                            </div>
+
+                            <div class="train-journey">
+                                <div class="journey-time">
+                                    <span class="time">04:00 PM</span>
+                                    <span class="station">MAS · Mgr Chennai Ctl</span>
+                                </div>
+                                <div class="journey-duration">
+                                    <span class="duration">06h 58min</span>
+                                    <div class="journey-line"></div>
+                                </div>
+                                <div class="journey-time">
+                                    <span class="time">10:58 PM</span>
+                                    <span class="station">CBE · Coimbatore Jn</span>
+                                </div>
+                            </div>
+
+                            <div class="train-classes">
+                                <div class="class-option tatkal available">
+                                    <span class="class-badge">Tatkal</span>
+                                    <span class="class-name">3A</span>
+                                    <span class="class-price">₹1690</span>
+                                    <span class="class-status available">Available 49</span>
+                                    <span class="update-time">1 hr ago</span>
+                                </div>
+                                <div class="class-option tatkal available">
+                                    <span class="class-badge">Tatkal</span>
+                                    <span class="class-name">2A</span>
+                                    <span class="class-price">₹2245</span>
+                                    <span class="class-status available">Available 2</span>
+                                    <span class="update-time">2 hr ago</span>
+                                </div>
+                                <div class="class-option rac">
+                                    <span class="class-name">3A</span>
+                                    <span class="class-price">₹1605</span>
+                                    <span class="class-status rac">RAC 45</span>
+                                    <span class="update-time">4 hr ago</span>
+                                </div>
+                                <div class="class-option gnwl">
+                                    <span class="class-name">2A</span>
+                                    <span class="class-price">₹2120</span>
+                                    <span class="class-status gnwl">GNWL 2</span>
+                                    <span class="refund-text">Confirm or 3X Refund</span>
+                                    <span class="update-time">1 hr ago</span>
+                                </div>
+                                <div class="class-option gnwl">
+                                    <span class="class-name">1A</span>
+                                    <span class="class-price">₹2640</span>
+                                    <span class="class-status gnwl">GNWL 1</span>
+                                    <span class="refund-text">Confirm or 3X Refund</span>
+                                    <span class="update-time">3 hr ago</span>
+                                </div>
+                            </div>
+
+                            <button class="view-route-btn">
+                                <i class="fas fa-route"></i>
+                                <span>View Route</span>
+                            </button>
+                        </div>
+
+                        <!-- Alternate Trip Train -->
+                        <div class="train-card recommended">
+                            <div class="train-badge alternate">Alternate Trip - redRail Exclusive</div>
+                            <div class="train-header">
+                                <div class="train-number">
+                                    <span class="train-id">12673</span>
+                                    <span class="train-name">Cheran Sf Exp</span>
+                                </div>
+                                <div class="train-days">
+                                    <span class="day active">M</span>
+                                    <span class="day active">T</span>
+                                    <span class="day active">W</span>
+                                    <span class="day active">T</span>
+                                    <span class="day active">F</span>
+                                    <span class="day active">S</span>
+                                    <span class="day active">S</span>
+                                </div>
+                            </div>
+
+                            <div class="train-journey">
+                                <div class="journey-time">
+                                    <span class="time">10:00 PM</span>
+                                    <span class="station">MAS · Mgr Chennai Ctl</span>
+                                </div>
+                                <div class="journey-duration">
+                                    <span class="duration">08h 00min</span>
+                                    <div class="journey-line"></div>
+                                </div>
+                                <div class="journey-time">
+                                    <span class="time">06:00 AM</span>
+                                    <span class="station">CBE · Coimbatore Jn</span>
+                                </div>
+                            </div>
+
+                            <div class="train-classes">
+                                <div class="class-option">
+                                    <span class="class-name">SL</span>
+                                    <span class="class-price">₹340</span>
+                                    <span class="class-status gnwl">GNWL 58</span>
+                                    <span class="refund-text">Confirm or 3X Refund</span>
+                                    <span class="update-time">Few mins ago</span>
+                                </div>
+                                <div class="class-option">
+                                    <span class="class-name">3A</span>
+                                    <span class="class-price">₹855</span>
+                                    <span class="class-status gnwl">GNWL 26</span>
+                                    <span class="refund-text">Confirm or 3X Refund</span>
+                                    <span class="update-time">Few mins ago</span>
+                                </div>
+                            </div>
+
+                            <button class="view-route-btn">
+                                <i class="fas fa-route"></i>
+                                <span>View Route</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Regular Train Card -->
+                <div class="train-card">
+                    <div class="train-header">
+                        <div class="train-number">
+                            <span class="train-id">12685</span>
+                            <span class="train-name">Mas Maq Sf Exp</span>
+                        </div>
+                        <div class="train-days">
+                            <span class="day active">M</span>
+                            <span class="day active">T</span>
+                            <span class="day active">W</span>
+                            <span class="day active">T</span>
+                            <span class="day active">F</span>
+                            <span class="day active">S</span>
+                            <span class="day active">S</span>
+                        </div>
+                    </div>
+
+                    <div class="train-journey">
+                        <div class="journey-time">
+                            <span class="time">04:20 PM</span>
+                            <span class="station">MAS · Mgr Chennai Ctl</span>
+                        </div>
+                        <div class="journey-duration">
+                            <span class="duration">07h 24min</span>
+                            <div class="journey-line"></div>
+                        </div>
+                        <div class="journey-time">
+                            <span class="time">11:44 PM</span>
+                            <span class="station">PTJ · Podanur Jn</span>
+                        </div>
+                    </div>
+
+                    <div class="train-classes">
+                        <div class="class-option tatkal available">
+                            <span class="class-badge">Tatkal</span>
+                            <span class="class-name">2A</span>
+                            <span class="class-price">₹1610</span>
+                            <span class="class-status available">Available 1</span>
+                            <span class="update-time">Few mins ago</span>
+                        </div>
+                        <div class="class-option tatkal">
+                            <span class="class-badge">Tatkal</span>
+                            <span class="class-name">3A</span>
+                            <span class="class-price">₹845</span>
+                            <span class="class-status pqwl">PQWL 11</span>
+                            <span class="refund-text">Confirm or 3X Refund</span>
+                            <span class="update-time">4 hr ago</span>
+                        </div>
+                        <div class="class-option tatkal">
+                            <span class="class-badge">Tatkal</span>
+                            <span class="class-name">3A</span>
+                            <span class="class-price">₹1170</span>
+                            <span class="class-status tqwl">TQWL 2</span>
+                            <span class="refund-text">Confirm or 3X Refund</span>
+                            <span class="update-time">1 hr ago</span>
+                        </div>
+                        <div class="class-option tatkal">
+                            <span class="class-badge">Tatkal</span>
+                            <span class="class-name">3E</span>
+                            <span class="class-price">₹1110</span>
+                            <span class="class-status tqwl">TQWL 2</span>
+                            <span class="refund-text">Confirm or 3X Refund</span>
+                            <span class="update-time">1 hr ago</span>
+                        </div>
+                        <div class="class-option tatkal">
+                            <span class="class-badge">Tatkal</span>
+                            <span class="class-name">SL</span>
+                            <span class="class-price">₹440</span>
+                            <span class="class-status tqwl">TQWL 21</span>
+                            <span class="update-time">2 hr ago</span>
+                        </div>
+                    </div>
+
+                    <div class="redrail-confirm-notice">
+                        <span class="notice-badge">redRail Confirm</span>
+                        <span>Ticket will be booked on a longer route. Board at MAS & de-board at PTJ</span>
+                    </div>
+
+                    <button class="view-route-btn">
+                        <i class="fas fa-route"></i>
+                        <span>View Route</span>
+                    </button>
+                </div>
+
+                <!-- More trains would be listed here -->
+                <div class="train-card">
+                    <div class="train-header">
+                        <div class="train-number">
+                            <span class="train-id">12685</span>
+                            <span class="train-name">Mas Maq Sf Exp</span>
+                        </div>
+                        <div class="train-days">
+                            <span class="day active">M</span>
+                            <span class="day active">T</span>
+                            <span class="day active">W</span>
+                            <span class="day active">T</span>
+                            <span class="day active">F</span>
+                            <span class="day active">S</span>
+                            <span class="day active">S</span>
+                        </div>
+                    </div>
+
+                    <div class="train-journey">
+                        <div class="journey-time">
+                            <span class="time">04:20 PM</span>
+                            <span class="station">MAS · Mgr Chennai Ctl</span>
+                        </div>
+                        <div class="journey-duration">
+                            <span class="duration">07h 24min</span>
+                            <div class="journey-line"></div>
+                        </div>
+                        <div class="journey-time">
+                            <span class="time">11:44 PM</span>
+                            <span class="station">PTJ · Podanur Jn</span>
+                        </div>
+                    </div>
+
+                    <div class="train-classes">
+                        <div class="class-option">
+                            <span class="class-name">2A</span>
+                            <span class="class-price">₹1505</span>
+                            <span class="class-status gnwl">GNWL 5</span>
+                            <span class="refund-text">Confirm or 3X Refund</span>
+                            <span class="update-time">Few mins ago</span>
+                        </div>
+                        <div class="class-option">
+                            <span class="class-name">1A</span>
+                            <span class="class-price">₹2490</span>
+                            <span class="class-status gnwl">GNWL 3</span>
+                            <span class="refund-text">Confirm or 3X Refund</span>
+                            <span class="update-time">Few mins ago</span>
+                        </div>
+                        <div class="class-option">
+                            <span class="class-name">SL</span>
+                            <span class="class-price">₹420</span>
+                            <span class="class-status gnwl">GNWL 41</span>
+                            <span class="update-time">Few mins ago</span>
+                        </div>
+                        <div class="class-option">
+                            <span class="class-name">3E</span>
+                            <span class="class-price">₹995</span>
+                            <span class="class-status gnwl">GNWL 7</span>
+                            <span class="update-time">Few mins ago</span>
+                        </div>
+                    </div>
+
+                    <button class="view-route-btn">
+                        <i class="fas fa-route"></i>
+                        <span>View Route</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 redRail. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="results.js"></script>
+</body>
+</html>

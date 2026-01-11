@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Train Ticket Booking, Book IRCTC Train Tickets - redRail</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-section">
+                <img src="https://s3.rdbuz.com/Images/rdc/rdc-redbus-logo.svg" alt="RedBus Logo" class="logo-img">
+            </div>
+            <nav class="nav-tabs">
+                <a href="#" class="nav-item">
+                    <i class="fas fa-bus nav-icon"></i>
+                    <span>Bus tickets</span>
+                </a>
+                <a href="index.html" class="nav-item active">
+                    <i class="fas fa-train nav-icon"></i>
+                    <span>Train tickets</span>
+                </a>
+            </nav>
+            <div class="header-actions">
+                <button class="header-btn">
+                    <i class="fas fa-list"></i>
+                    <span>Bookings</span>
+                </button>
+                <button class="header-btn">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Help</span>
+                </button>
+                <button class="header-btn">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Account</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-background">
+            <div class="hero-content">
+                <h1 class="hero-title">Train Ticket Booking</h1>
+                
+                <div class="irctc-badge">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Indian_Railway_logo.svg/100px-Indian_Railway_logo.svg.png" alt="IRCTC" class="irctc-logo" onerror="this.style.display='none'">
+                    <span>IRCTC Authorised Partner</span>
+                </div>
+
+                <!-- Search Form -->
+                <div class="search-card">
+                    <div class="alternate-trip-notice">
+                        <span>Seat Guarantee is now Alternate Trip</span>
+                    </div>
+
+                    <form class="search-form" id="searchForm">
+                        <div class="form-row">
+                            <div class="form-group station-input">
+                                <label class="form-label">From</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-train input-icon"></i>
+                                    <input type="text" class="form-input" id="fromStation" placeholder="Chennai - All Stations - MAS" value="Chennai - All Stations - MAS">
+                                </div>
+                            </div>
+
+                            <button type="button" class="swap-btn" id="swapBtn">
+                                <i class="fas fa-exchange-alt"></i>
+                            </button>
+
+                            <div class="form-group station-input">
+                                <label class="form-label">To</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-train input-icon"></i>
+                                    <input type="text" class="form-input" id="toStation" placeholder="Coimbatore Jn - CBE" value="Coimbatore Jn - CBE">
+                                </div>
+                            </div>
+
+                            <div class="form-group date-input">
+                                <label class="form-label">Date of Journey</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-calendar-alt input-icon"></i>
+                                    <input type="text" class="form-input" id="journeyDate" value="30 Dec, 2025" readonly>
+                                </div>
+                                <div class="quick-date-btns">
+                                    <button type="button" class="quick-date-btn" data-offset="1">Tomorrow</button>
+                                    <button type="button" class="quick-date-btn" data-offset="2">Day After</button>
+                                </div>
+                            </div>
+
+                            <div class="form-group free-cancellation">
+                                <div class="toggle-wrapper">
+                                    <i class="fas fa-shield-alt shield-icon"></i>
+                                    <span>Free Cancellation</span>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="freeCancellation">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="search-btn">
+                            <i class="fas fa-search"></i>
+                            <span>Search Trains</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Quick Services Section -->
+    <section class="quick-services-section">
+        <div class="container">
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="checkpnrstatus.png" alt="Check PNR Status" width="60" height="60" style="object-fit: contain;">
+                    </div>
+                    <h3>Check PNR status</h3>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="livetrainstatus.png" alt="Live Train Status" width="60" height="60" style="object-fit: contain;">
+                    </div>
+                    <h3>Live train status</h3>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="orderfood.png" alt="Order Food" width="60" height="60" style="object-fit: contain;">
+                    </div>
+                    <h3>Order Food</h3>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="railmadad.png" alt="Rail Madad" width="60" height="60" style="object-fit: contain;">
+                    </div>
+                    <h3>Rail Madad</h3>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="liveaadhar.png" alt="Link Aadhaar" width="60" height="60" style="object-fit: contain;">
+                    </div>
+                    <h3>Link Aadhaar</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Train Routes Section -->
+    <section class="top-routes-section">
+        <div class="container">
+            <h2 class="section-title">Top Train Routes on redRail</h2>
+            <div class="routes-list">
+                <div class="route-item">
+                    <span class="route-text">MAS (Chennai) to SBC (Bangalore)</span>
+                    <button class="route-search-btn">Search Train</button>
+                </div>
+                <div class="route-item">
+                    <span class="route-text">SBC (Bangalore) to MAS (Chennai)</span>
+                    <button class="route-search-btn">Search Train</button>
+                </div>
+                <div class="route-item">
+                    <span class="route-text">CSMT (Mumbai) to PUNE (Pune)</span>
+                    <button class="route-search-btn">Search Train</button>
+                </div>
+                <div class="route-item">
+                    <span class="route-text">PUNE (Pune) to CSMT (Mumbai)</span>
+                    <button class="route-search-btn">Search Train</button>
+                </div>
+                <div class="route-item">
+                    <span class="route-text">MAS (Chennai) to CBE (Coimbatore)</span>
+                    <button class="route-search-btn">Search Train</button>
+                </div>
+                <div class="route-item">
+                    <span class="route-text">CBE (Coimbatore) to MAS (Chennai)</span>
+                    <button class="route-search-btn">Search Train</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Announcements Section -->
+    <section class="announcements-section">
+        <div class="container">
+            <h2 class="section-title">Announcements</h2>
+            <div class="announcement-card">
+                <div class="announcement-badge">Mandatory from July 1</div>
+                <div class="announcement-content">
+                    <div class="announcement-icon">
+                        <img src="linkaadharwithirctc.png" alt="Link Aadhar with IRCTC" width="80" height="80" style="border-radius: 8px;">
+                    </div>
+                    <div class="announcement-text">
+                        <h3>Link Aadhar with IRCTC id for Tatkal Bookings</h3>
+                        <p>Click to link now</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Book With redRail Section -->
+    <section class="why-book-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why Book With redRail</h2>
+                <button class="view-all-btn">View All</button>
+            </div>
+            <div class="why-book-grid">
+                <div class="why-book-card">
+                    <div class="why-book-content">
+                        <h3 class="card-title red">Redrail confirm</h3>
+                        <p class="card-desc">Confirm ticket on waitlisted trains</p>
+                    </div>
+                    <div class="why-book-image green-bg">
+                        <img src="redrailconfirm.png" alt="Redrail Confirm" style="width: 120px; height: 120px; border-radius: 12px; object-fit: cover;">
+                    </div>
+                </div>
+                <div class="why-book-card">
+                    <div class="why-book-content">
+                        <h3 class="card-title green">Alternate Trip</h3>
+                        <p class="card-desc">on waitlisted tickets or 3X refund</p>
+                    </div>
+                    <div class="why-book-image purple-bg">
+                        <img src="alternative trip.png" alt="Alternate Trip" style="width: 120px; height: 120px; border-radius: 12px; object-fit: cover;">
+                    </div>
+                </div>
+                <div class="why-book-card">
+                    <div class="why-book-content">
+                        <h3 class="card-title teal">Connecting trains</h3>
+                        <p class="card-desc">Connecting trains option available</p>
+                    </div>
+                    <div class="why-book-image blue-bg">
+                        <img src="confirmingtrains.png" alt="Connecting Trains" style="width: 120px; height: 120px; border-radius: 12px; object-fit: cover;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Book Trains for Festivals Section -->
+    <section class="festivals-section">
+        <div class="container">
+            <div class="festival-header">
+                <div class="festival-icon">🎭</div>
+                <div class="festival-text">
+                    <h2>Book trains for festivals</h2>
+                    <p>Book now to get confirmed ticket</p>
+                </div>
+            </div>
+            <div class="festival-promo">
+                <div class="promo-text">
+                    <span>Get ₹80 off using code <strong>RBRAIL</strong></span>
+                </div>
+                <div class="festival-months">
+                    <button class="month-btn">Jan</button>
+                    <button class="month-btn">Feb</button>
+                </div>
+                <button class="book-now-btn">
+                    <i class="fas fa-train"></i>
+                    <span>Book Now</span>
+                </button>
+            </div>
+            <p class="irctc-partner-text">Authorised IRCTC partner</p>
+        </div>
+    </section>
+
+    <!-- Offers Section -->
+    <section class="offers-section">
+        <div class="container">
+            <h2 class="section-title">Offers</h2>
+            <div class="offers-grid">
+                <div class="offer-card">
+                    <div class="offer-badge">RAIL80</div>
+                    <h3>Flat ₹80 OFF</h3>
+                    <p>Use code RAIL80 on your first train booking</p>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-badge">TATKAL</div>
+                    <h3>Tatkal Booking Made Easy</h3>
+                    <p>Book Tatkal tickets instantly with redRail</p>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-badge">SPECIAL</div>
+                    <h3>Special Train Routes</h3>
+                    <p>Get confirmed tickets on popular routes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Easy Booking</h3>
+                    <p>Book train tickets in just a few clicks with our simple interface</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <h3>Best Prices</h3>
+                    <p>Get the best deals and offers on train bookings</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Round the clock customer support for all your queries</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-undo"></i>
+                    </div>
+                    <h3>Easy Refunds</h3>
+                    <p>Hassle-free cancellation and quick refund process</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 redRail. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
